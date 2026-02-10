@@ -146,7 +146,9 @@ There is now a reasonable theoretical picture for this:
 
 4. **Disagreements are count-neutral swaps.** Where greedy and BPE disagree, the result is typically a rearrangement of boundaries, not a net increase in tokens. `['hell', 'ooo']` vs `['hello', 'oo']` — different boundaries, same count. Rajaraman et al. (2024) quantify this: even provably optimal (DP) segmentation saves only 3-5% of tokens versus greedy on average.
 
-The upshot: when you have the complete vocabulary, greedy and BPE counting converge. The 4-5% gap in `ctoc` is not greedy-vs-BPE divergence — it is missing tokens forcing over-segmentation. If the vocabulary were complete, greedy counting would likely be 99%+ accurate.
+A caveat: Anthropic hasn't confirmed Claude's tokenizer algorithm. The behavioral evidence (hierarchical subword vocabulary, space-prefixed tokens, byte-level fallbacks, high overlap with known BPE tokenizers) is consistent with BPE, but could also be Unigram or a variant. The counting argument above doesn't actually depend on BPE specifically — it holds for any vocabulary with hierarchical structure and byte-level completeness.
+
+The upshot: when you have the complete vocabulary, greedy and merge-order counting converge regardless of the tokenization algorithm. The 4-5% gap in `ctoc` is not greedy-vs-tokenizer divergence — it is missing tokens forcing over-segmentation. If the vocabulary were complete, greedy counting would likely be 99%+ accurate.
 
 ## Building `ctoc`
 
