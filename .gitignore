@@ -1,3 +1,7 @@
 bazel-*
 *.jsonl
 *.pt
+__pycache__/
+.venv/
+results/
+.handoffs/
